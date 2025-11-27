@@ -1,6 +1,5 @@
-# Mini Helpdesk 
-A full-stack Helpdesk web application featuring authentication with roles (User / Agent / Admin), FAQs, Ticket management, and comment threads.
-Includes Sanctum authentication, server-side pagination, infinite scroll, validation and policies, and Dockerized setup.
+# Graine Durable 
+Graine Durable professional website.
 
 # Installations 
 > Backend (Laravel)
