@@ -1,0 +1,22 @@
+version: '0.1'
+services:
+  db:
+    image: mysql:8
+    environment: MYSQL_ROOT_PASSWORD=rootpass MYSQL_DATABASE=helpdesk MYSQL_USER=helpdesk MYSQL_PASSWORD=secret
+    ports: ['3306:3306']
+    volumes: ['./mysql_data:/var/lib/mysql']
+  backend:
+    build: ./backend
+    depends_on: ['db']
+    ports: ['8000:8000']
+    environment:
+      DB_HOST: db
+      DB_DATABASE: helpdesk
+      DB_USERNAME: helpdesk
+      DB_PASSWORD: secret
+    volumes: ['.:/var/www']
+    command: bash -lc "composer install && php artisan migrate --seed && php artisan serve --host=0.0.0.0 --port=8000"
+  frontend:
+    build: ./frontend
+    ports: ['4200:4200']
+    depends_on: ['app']

@@ -1,0 +1,47 @@
+<header class="bg-background fixed w-full top-0 z-50 shadow-sm h-20 flex items-center">
+    <div class="container flex justify-between items-center">      
+      <div routerLink="/"       class="flex items-center gap-2 select-none cursor-pointer">
+        <img 
+            src="assets/logo.jpeg" 
+            alt="Graine Durable Logo" 
+            class="w-10 h-10 object-contain"
+        />
+
+        <span class="font-heading font-bold text-xl tracking-wide uppercase">
+          Graine <span class="text-secondary">Durable</span>
+        </span>
+      </div>
+      <div class="flex space-x-8">
+          <nav class="hidden md:flex space-x-8 items-end">
+            <a 
+              routerLink="/projects" 
+              routerLinkActive="text-primary font-semibold"
+              class="text-text hover:text-primary font-medium transition"
+            >
+              Nos projets
+            </a>
+          
+            <a 
+              routerLink="/actions" 
+              routerLinkActive="text-primary font-semibold"
+              class="text-text hover:text-primary font-medium transition"
+            >
+              Nos actions
+            </a>
+          
+            <a 
+              
+              routerLink="/approach" 
+              routerLinkActive="text-primary font-semibold"
+              class="text-text hover:text-primary font-medium transition"
+            >
+              Notre approche
+            </a>
+          </nav>
+          
+          <div class="hidden md:block">
+            <button class="btn-secondary py-2 px-6 text-sm">Faire un don</button>
+          </div>
+      </div>
+    </div>
+  </header>

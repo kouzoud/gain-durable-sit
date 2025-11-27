@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Reset et styles de base typographiques */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading font-bold text-text;
+  }
+  p {
+    @apply font-body text-text-light leading-relaxed;
+  }
+  body {
+    @apply bg-background text-text;
+  }
+}
+
+@layer components {
+  /* --- BOUTONS --- */
+  .btn {
+    @apply inline-block py-3 px-8 rounded shadow-md transition-all duration-300 transform font-heading font-bold cursor-pointer text-center;
+    
+    &:hover {
+      @apply -translate-y-1 shadow-lg;
+    }
+  }
+
+  .btn-primary {
+    @apply btn bg-primary text-white;
+    &:hover { @apply bg-opacity-90; }
+  }
+
+  .btn-secondary {
+    @apply btn bg-secondary text-white;
+    &:hover { @apply bg-opacity-90; }
+  }
+
+  .btn-outline {
+    @apply btn border-2 border-primary text-primary bg-transparent shadow-none;
+    &:hover { @apply bg-primary text-white; }
+  }
+
+  /* --- TYPOGRAPHIE --- */
+  .titre-hero {
+    @apply text-4xl md:text-6xl leading-tight drop-shadow-lg text-white mb-6;
+  }
+  
+  .titre-section {
+    @apply text-3xl md:text-4xl mb-4 text-secondary text-center;
+  }
+
+  .sous-titre-section {
+    @apply font-subheading text-lg text-center max-w-2xl mx-auto mb-12 italic;
+  }
+
+  /* --- CARTES --- */
+  .card {
+    @apply bg-surface p-8 rounded-xl shadow-sm hover:shadow-md transition duration-300 border-t-4 border-primary flex flex-col items-center text-center h-full;
+  }
+
+  .icon-circle {
+    @apply w-16 h-16 mb-6 bg-background rounded-full flex items-center justify-center text-secondary;
+  }
+
+  .badge {
+    @apply text-xs font-bold uppercase tracking-wider py-1 px-3 rounded-full bg-secondary text-white inline-block mt-2;
+  }
+
+  /* Timeline pour la page Vision */
+  .timeline-container {
+    @apply relative flex flex-col md:flex-row justify-between items-start md:items-center gap-8 mt-12 py-8;
+    
+    /* La ligne horizontale (visible sur desktop) */
+    &::before {
+      content: '';
+      @apply absolute left-4 md:left-0 top-0 bottom-0 md:top-1/2 md:bottom-auto w-1 md:w-full h-full md:h-1 bg-primary opacity-30 -z-10 text-primary;
+    }
+  }
+
+  .timeline-item {
+    @apply bg-background md:bg-transparent p-4 md:p-0 rounded w-full md:w-full flex md:block gap-4 items-center relative;
+  }
+
+  .timeline-dot {
+    @apply w-6 h-6 bg-secondary rounded-full border-4 border-white shadow-sm flex-shrink-0 md:mx-auto md:mb-4 z-10; 
+  }
+  .timeline-item .timeline-dot {
+    @apply md:absolute md:left-1/2 md:-translate-x-1/2 md:top-1/2 md:-translate-y-1/2;
+  }
+  
+
+  /* Liste des outils (Page Approche) */
+  .list-check li {
+    @apply flex items-center gap-3 mb-3 font-body text-lg;
+    
+    &::before {
+      content: '✓';
+      @apply text-secondary font-bold;
+    }
+  }
+}

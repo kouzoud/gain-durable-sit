@@ -1,0 +1,66 @@
+
+mat-toolbar{
+    padding : 20px 10px 10px 10px !important;
+}
+
+.page-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  
+  // Common card layout
+  .card {
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    background: #fff;
+  }
+  
+  // Common flex layout helpers
+  .flex-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  
+  .flex-column {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .center-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  // Status & priority tags
+  .status,
+  .priority {
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #fff;
+    text-transform: capitalize;
+  }
+  
+  .status.open {
+    background: #1976d2; // blue
+  }
+  .status.resolved {
+    background: #43a047; // green
+  }
+  .priority.high {
+    background: #e53935; // red
+  }
+  .priority.medium {
+    background: #fb8c00; // orange
+  }
+  .priority.low {
+    background: #7cb342; // green
+  }

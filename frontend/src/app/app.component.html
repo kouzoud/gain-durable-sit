@@ -1,0 +1,49 @@
+<mat-toolbar color="primary" class="flex items-center px-4">
+  <span class=" text-black text-lg">HelpDesk</span>
+
+  <span class="flex-1"></span>
+
+  <button
+    mat-button
+    *ngIf="authService.isAuthenticated()"
+    routerLink="/home"
+    routerLinkActive="active-link"
+    [routerLinkActiveOptions]="{ exact: true }"
+    class="nav-link text-white hover:text-blue-300 transition"
+  >
+    FAQ
+  </button>
+
+  <button
+    mat-button
+    *ngIf="authService.isAuthenticated()"
+    routerLink="/tickets"
+    routerLinkActive="active-link"
+    [routerLinkActiveOptions]="{ exact: true }"
+    class="nav-link text-white hover:text-blue-300 transition"
+  >
+    Tickets
+  </button>
+
+  <button
+    mat-button
+    *ngIf="authService.isAuthenticated()"
+    (click)="onLogout()"
+    class="text-white hover:text-red-300 transition"
+  >
+    Déconnexion
+  </button>
+
+  <button
+    mat-button
+    *ngIf="!(authService.isAuthenticated())"
+    routerLink="/login"
+    routerLinkActive="active-link"
+    [routerLinkActiveOptions]="{ exact: true }"
+    class="text-white hover:text-blue-300 transition"
+  >
+    Connexion
+  </button>
+</mat-toolbar>
+
+<router-outlet></router-outlet>
